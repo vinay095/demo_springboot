@@ -1,0 +1,116 @@
+/* ============================================================
+   CHECKOUT PAGE LAYOUT
+   ============================================================ */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+.checkout-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.checkout-section-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+/* Order Summary Column */
+.checkout-summary-col .checkout-card {
+  position: sticky;
+  top: calc(var(--nav-height) + 20px);
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.order-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--clr-border);
+}
+.order-item:last-child { border-bottom: none; }
+.order-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.order-item-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--clr-text);
+}
+.order-item-qty {
+  font-size: 12px;
+  color: var(--clr-text-muted);
+}
+.order-item-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--clr-text);
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* Payment Methods Selector */
+.payment-methods-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.payment-method-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--clr-text-muted);
+  transition: all 0.15s ease;
+}
+.payment-method-btn:hover {
+  border-color: var(--clr-accent);
+  color: var(--clr-text);
+  background: var(--clr-accent-soft);
+}
+.payment-method-btn.active {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-soft);
+  color: var(--clr-accent);
+}
+.payment-method-btn svg { color: inherit; }
+
+.place-order-btn {
+  margin-top: 8px;
+  padding: 14px;
+  font-size: 15px;
+  border-radius: var(--radius-md);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+  .checkout-summary-col .checkout-card { position: static; }
+}
